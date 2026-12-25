@@ -22,6 +22,9 @@ if not require("@s/checks/executor_support")() then
 	return
 end
 
+-- Informational only: prints place/server version, never stops startup.
+require("@s/checks/version")()
+
 --this also loads other config actions
 const LibraryConfigActions = require("@s/ui_config_actions")
 require("@s/movement/field").Load()
