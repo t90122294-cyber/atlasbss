@@ -14,6 +14,7 @@ const Shops = require("@s/movement/shops")
 
 const Pathfind = require("@s/movement/pathfinding").Pathfind
 const Walk = require("@s/movement/walk")
+const Humanizer = require("@s/features/humanizer")
 const Stopped = Walk.Stopped
 
 const MenuTask = require("@s/tasks/main/2.menus")
@@ -226,7 +227,7 @@ const function FarmParticle<K, V>(
 		end
 
 		walking = true
-		humanoid:Move(Vector3.new(dx, 0, dz).Unit, false)
+		Humanizer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		const dt = RunService.PreRender:Wait()
 
 		if os.clock() - start > 0.2 and (root.Position - last).Magnitude < 0.1 then

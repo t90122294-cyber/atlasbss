@@ -26,7 +26,7 @@ return UI.Tab("Settings", Utils.SettingsIcon, {
 
 		UI.TextBox("Window Title", "window_title", ""),
 		UI.TextBox("Window Background", "window_background", ""),
-		UI.TextBox("Window Scale", "window_scale", nil, { Number = true }),
+		UI.Slider("UI Scale (%)", "ui_scale", 70, 130, 100, { Step = 5 }),
 		UI.ColorPicker("Configure Color", "color", `#{Utils.OriginalColor:ToHex()}`),
 	}, { Enabled_D = true }),
 

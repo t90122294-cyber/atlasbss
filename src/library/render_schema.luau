@@ -1,6 +1,7 @@
 const Types = require("@s/types")
 const Config = require("@s/core/config")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 
 const Highlight = require("@s/library/features/search/highlight")
 const CreateTab = require("@s/library/elements/tab")
@@ -20,6 +21,7 @@ end
 
 const function create_search_item(
 	title: string,
+	original_title: string,
 	path: string,
 	kind: Types.SearchKind,
 	id: string?,
@@ -58,7 +60,7 @@ const function create_search_item(
 		Path = path,
 		Kind = kind,
 		ID = id,
-		SearchText = string.lower(`{title}{id or ""}`),
+		SearchText = string.lower(`{title} {original_title} {id or ""}`),
 		IsAvailable = is_available,
 		NavigateTo = navigate_to,
 	}
@@ -70,6 +72,7 @@ return function(ui: Types.UI, schema: Types.Schema): { Types.SearchItem }
 	for _, tab_data in schema do
 		local has_nav = false
 		local use_right = false
+		const tab_title = Locale.t(tab_data.Title)
 
 		const folders: { { Data: Types.SchemaFolder, Group: Types.SchemaNavBar? } } = {}
 		const groups: { [Types.SchemaNavBar]: { Types.Folder2 } } = {}
@@ -101,15 +104,17 @@ return function(ui: Types.UI, schema: Types.Schema): { Types.SearchItem }
 		end
 
 		-- stylua: ignore
-		const tab = CreateTab(ui, tab_data.Title, tab_data.Icon, use_right, has_nav)
+		const tab = CreateTab(ui, tab_title, tab_data.Icon, use_right, has_nav)
 
 		for _, entry in folders do
 			const folder_data = entry.Data
 			const group = entry.Group
+			const folder_title = Locale.t(folder_data.Title)
+			const group_title = if group then Locale.t(group.Title) else nil
 
 			const folder = CreateFolder(
 				tab,
-				folder_data.Title,
+				folder_title,
 				tab.Left.Frame,
 				if tab.Right then tab.Right.Frame else nil,
 				folder_data.Options
@@ -123,13 +128,14 @@ return function(ui: Types.UI, schema: Types.Schema): { Types.SearchItem }
 				continue
 			end
 
-			const path = if group and group.Title ~= folder_data.Title
-				then `{tab_data.Title} / {group.Title} / {folder_data.Title}`
-				else `{tab_data.Title} / {folder_data.Title}`
+			const path = if group and group_title ~= folder_title
+				then `{tab_title} / {group_title} / {folder_title}`
+				else `{tab_title} / {folder_title}`
 
 			for _, item in folder_data.Children do
 				local target: GuiObject
 				local kind: Types.SearchKind
+				const item_title = Locale.t(item.Title)
 
 				if item.Kind == "label" then
 					CreateLabel(folder.Box, item.Text, item.ID, item.Options)
@@ -138,13 +144,13 @@ return function(ui: Types.UI, schema: Types.Schema): { Types.SearchItem }
 					CreateSpace(folder.Box, item.Height)
 					continue
 				elseif item.Kind == "button" then
-					target = CreateButton(folder.Box, item.Title, item.ID, item.Options)
+					target = CreateButton(folder.Box, item_title, item.ID, item.Options)
 					kind = "Button"
 				elseif item.Kind == "switch" then
 					const saved = Config.Values[item.ID]
 					const initial_value = if type(saved) == "boolean" then saved else item.Default
 
-					target = CreateSwitch(folder.Box, item.Title, item.ID, initial_value, set_value, item.Options)
+					target = CreateSwitch(folder.Box, item_title, item.ID, initial_value, set_value, item.Options)
 					kind = "Switch"
 				elseif item.Kind == "dropdown" then
 					const saved = Config.Values[item.ID]
@@ -156,7 +162,7 @@ return function(ui: Types.UI, schema: Types.Schema): { Types.SearchItem }
 					local dropdown: Frame
 					dropdown = CreateDropdown(
 						folder.Box,
-						item.Title,
+						item_title,
 						item.ID,
 						item.Values,
 						initial_value,
@@ -181,7 +187,7 @@ return function(ui: Types.UI, schema: Types.Schema): { Types.SearchItem }
 
 					target = CreateSlider(
 						folder.Box,
-						item.Title,
+						item_title,
 						item.ID,
 						item.Min,
 						item.Max,
@@ -198,7 +204,7 @@ return function(ui: Types.UI, schema: Types.Schema): { Types.SearchItem }
 						then Config.RunAction
 						else set_value
 
-					target = CreateTextBox(folder.Box, item.Title, item.ID, initial_value, on_change, options)
+					target = CreateTextBox(folder.Box, item_title, item.ID, initial_value, on_change, options)
 					kind = "TextBox"
 				elseif item.Kind == "colorpicker" then
 					const saved = Config.Values[item.ID]
@@ -208,20 +214,23 @@ return function(ui: Types.UI, schema: Types.Schema): { Types.SearchItem }
 						else saved
 
 					-- stylua: ignore
-					target = CreateColorPicker(ui, folder.Box, item.Title, item.ID, initial_value, set_value, item.Options)
+					target = CreateColorPicker(ui, folder.Box, item_title, item.ID, initial_value, set_value, item.Options)
 					kind = "ColorPicker"
 				else
 					warn(`Unknown item kind: {item.Kind}`)
 					continue
 				end
 
-				table.insert(search_items, create_search_item(item.Title, path, kind, item.ID, target, tab, folder))
+				table.insert(
+					search_items,
+					create_search_item(item_title, item.Title, path, kind, item.ID, target, tab, folder)
+				)
 			end
 		end
 
 		for _, child in tab_data.Children do
 			if child.Kind == "navbar" then
-				tab.AddNavGroup(child.Title, groups[child])
+				tab.AddNavGroup(Locale.t(child.Title), groups[child])
 			end
 		end
 	end

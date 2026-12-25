@@ -1,4 +1,5 @@
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 local button_instance: TextButton
 
 return function(parent: GuiObject, text: string, position: UDim2)
@@ -13,12 +14,12 @@ return function(parent: GuiObject, text: string, position: UDim2)
 		button.Font = Enum.Font.GothamBold
 		button.TextColor3 = Color3.new(1, 1, 1)
 		button.TextSize = 12
-		button.Size = UDim2.new(0, 60, 0.8, 0)
-		Utils.AddCorner(button, 4)
+		button.Size = UDim2.fromOffset(66, 24)
+		Utils.AddCorner(button, 5)
 	end
 
 	const button = button_instance:Clone()
-	button.Text = text
+	button.Text = Locale.t(text)
 	button.Position = position
 	button.Parent = parent
 	return button

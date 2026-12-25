@@ -6,6 +6,7 @@ const TweenService = Services.TweenService
 
 const ShowIf = require("@s/library/show_if")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const AddCorner = Utils.AddCorner
 const AddPadding = Utils.AddPadding
 const AddListLayout = Utils.AddListLayout
@@ -20,16 +21,17 @@ const function clone_folder()
 		folder.BackgroundTransparency = 1
 		folder.BorderSizePixel = 0
 		folder.ClipsDescendants = true
-		folder.Size = UDim2.new(1, 0, 0, 23)
-		AddCorner(folder, 4)
+		folder.Size = UDim2.new(1, 0, 0, 26)
+		AddCorner(folder, 5)
 
 		const header = Instance.new("TextButton")
 		header.AutoButtonColor = false
 		header.BackgroundColor3 = Utils.FolderColor
 		header.BorderSizePixel = 0
 		header.ClipsDescendants = true
-		header.Size = UDim2.new(1, 0, 0, 23)
-		AddCorner(header, 4)
+		header.Size = UDim2.new(1, 0, 0, 26)
+		AddCorner(header, 5)
+		Utils.AddStroke(header, Color3.fromRGB(38, 44, 60), 1)
 		header.Parent = folder
 
 		const title = Instance.new("TextLabel")
@@ -38,15 +40,16 @@ const function clone_folder()
 		title.TextColor3 = Color3.fromRGB(200, 200, 200)
 		title.TextSize = 13
 		title.TextXAlignment = Enum.TextXAlignment.Left
-		title.Position = UDim2.fromOffset(9, 0)
-		title.Size = UDim2.new(1, -38, 1, 0)
+		title.TextTruncate = Enum.TextTruncate.AtEnd
+		title.Position = UDim2.fromOffset(10, 0)
+		title.Size = UDim2.new(1, -40, 1, 0)
 		title.Parent = header
 
 		const indicator = Instance.new("ImageLabel")
 		indicator.BackgroundTransparency = 1
 		indicator.Image = Utils.Indicator
 		indicator.Rotation = 180
-		indicator.Position = UDim2.new(1, -25, 0, 1)
+		indicator.Position = UDim2.new(1, -24, 0, 3)
 		indicator.Size = UDim2.fromOffset(20, 20)
 		indicator.Parent = header
 
@@ -54,12 +57,12 @@ const function clone_folder()
 		box.Name = "Box"
 		box.BackgroundTransparency = 1
 		box.ClipsDescendants = true
-		box.Position = UDim2.fromOffset(0, 21)
-		box.Size = UDim2.new(1, 0, 1, -21)
+		box.Position = UDim2.fromOffset(0, 26)
+		box.Size = UDim2.new(1, 0, 1, -26)
 		box.Visible = false
-		AddCorner(box, 4)
-		AddListLayout(box, 4)
-		AddPadding(box, { Top = 12, Left = 12 })
+		AddCorner(box, 5)
+		AddListLayout(box, 5)
+		AddPadding(box, { Top = 10, Left = 12, Right = 6 })
 		box.Parent = folder
 	end
 
@@ -98,7 +101,7 @@ return function(
 	const enabled = if options then options.Enabled else nil
 	const enabled_when_desktop = if options then options.Enabled_D else nil
 
-	header.TextLabel.Text = title
+	header.TextLabel.Text = Locale.t(title)
 	instance.Parent = if State.Desktop and right then right_parent else left_parent
 
 	local is_open = false
@@ -115,8 +118,8 @@ return function(
 			tween.Completed:Once(function(state)
 				if state == Enum.PlaybackState.Completed and not is_open then
 					box.Visible = false
-					ui_corner.BottomLeftRadius = UDim.new(0, 4)
-					ui_corner.BottomRightRadius = UDim.new(0, 4)
+					ui_corner.BottomLeftRadius = UDim.new(0, 5)
+					ui_corner.BottomRightRadius = UDim.new(0, 5)
 				end
 			end)
 		end
@@ -131,7 +134,7 @@ return function(
 	end)
 
 	const function get_open_height(): number
-		local height = 21 + 10 + padding.PaddingTop.Offset + padding.PaddingBottom.Offset
+		local height = 26 + padding.PaddingTop.Offset + padding.PaddingBottom.Offset
 		local visible_count = 0
 
 		for _, child in box:GetChildren() do
@@ -193,7 +196,7 @@ return function(
 			ui_corner.BottomRightRadius = UDim.new(0, 0)
 		end
 
-		tween_size(if open then get_open_height() else 23, not open)
+		tween_size(if open then get_open_height() else 26, not open)
 
 		TweenService:Create(indicator, Utils.Tween08, {
 			Rotation = if open then 90 else 180,

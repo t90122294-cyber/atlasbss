@@ -2,6 +2,7 @@ const Services = require("@s/services")
 const GuiService = Services.GuiService
 
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const AddCorner = Utils.AddCorner
 const AddPadding = Utils.AddPadding
 const AddListLayout = Utils.AddListLayout
@@ -20,7 +21,8 @@ const function clone_modal()
 		frame.BackgroundColor3 = Utils.ModalBackgroundColor
 		frame.BorderSizePixel = 0
 		frame.ClipsDescendants = true
-		AddCorner(frame, 4)
+		AddCorner(frame, 6)
+		Utils.AddStroke(frame, nil, 1)
 
 		const box = Instance.new("ScrollingFrame")
 		box.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -31,10 +33,10 @@ const function clone_modal()
 		box.ScrollingDirection = Enum.ScrollingDirection.Y
 		box.Size = UDim2.fromScale(1, 1)
 
-		const layout = AddListLayout(box, 4)
+		const layout = AddListLayout(box, 5)
 		layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
-		AddPadding(box, { Left = 10, Right = 10, Top = 35, Bottom = 10 })
+		AddPadding(box, { Left = 10, Right = 10, Top = 42, Bottom = 10 })
 		box.Parent = frame
 
 		const search = Instance.new("TextBox")
@@ -44,10 +46,10 @@ const function clone_modal()
 		search.Font = Enum.Font.GothamBold
 		search.TextColor3 = Color3.new(1, 1, 1)
 		search.TextSize = 13
-		search.PlaceholderText = "Search"
+		search.PlaceholderText = Locale.t("Search")
 		search.Text = ""
-		search.Size = UDim2.fromOffset(150, 20)
-		AddCorner(search, 4)
+		search.Size = UDim2.fromOffset(170, 26)
+		AddCorner(search, 5)
 		AddPadding(search, { Bottom = 4 })
 		search.Parent = box
 
@@ -85,7 +87,7 @@ return function(parent: ScreenGui, main_window: GuiObject?, title: string, min_s
 	main.Position = UDim2.fromOffset(x, y)
 	main.Parent = parent
 
-	const close_btn = CreateBarButton(window.Bar, "Close", UDim2.new(1, -90, 0, 3.5))
+	const close_btn = CreateBarButton(window.Bar, "Close", UDim2.new(1, -72, 0, 5))
 	close_btn.Activated:Once(function()
 		main:Destroy()
 	end)

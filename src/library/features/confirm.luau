@@ -1,5 +1,6 @@
 const Types = require("@s/types")
 const State = require("@s/state")
+const Locale = require("@s/locale/ru")
 
 type ConfirmMode = index<Types.SwitchOptions, "ConfirmOn">
 
@@ -22,7 +23,7 @@ return function(title: string, message: Types.Confirm, mode: ConfirmMode): (bool
 
 		expires_at = now + 4
 		const notify = assert(State.Notify)
-		notify(title, text, { Type = "warning" })
+		notify(Locale.t(title), Locale.t(text), { Type = "warning" })
 		return false
 	end
 end

@@ -1,6 +1,7 @@
 const SetupWindow = require("@s/library/elements/window")
 const Prefabs = require("@s/library/features/console/prefabs")
 const CreateOutput = require("@s/library/features/console/output")
+const Locale = require("@s/locale/ru")
 
 const Services = require("@s/services")
 const GuiService = Services.GuiService
@@ -20,7 +21,7 @@ return function(parent: ScreenGui, main_window: GuiObject): Console
 	const main = console.Main
 
 	const size = Vector2.new(450, main_window.AbsoluteSize.Y)
-	const window = SetupWindow(main, "Atlas Console", parent, size, Vector2.new(300, 180))
+	const window = SetupWindow(main, Locale.t("Atlas Console"), parent, size, Vector2.new(300, 200))
 
 	const output = CreateOutput(console.Box, console.Layout)
 	console.CopyButton.Activated:Connect(output.Copy)

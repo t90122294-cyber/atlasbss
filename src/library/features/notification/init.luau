@@ -1,6 +1,7 @@
 const Prefabs = require("@s/library/features/notification/prefabs")
 const RunService = require("@s/services").RunService
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 
 const COLORS = {
 	info = Utils.OriginalColor,
@@ -65,11 +66,12 @@ return function(parent: ScreenGui): Notify
 		progress.Visible = timed
 
 		const message = notification.Message
-		message.Description.Text = description
-		message.Description.Visible = description ~= ""
+		const localized_description = Locale.t(description)
+		message.Description.Text = localized_description
+		message.Description.Visible = localized_description ~= ""
 
 		const header = message.Header
-		header.Title.Text = title
+		header.Title.Text = Locale.t(title)
 		header.Title.Size = UDim2.new(1, if timed then -84 else -23, 0, 18)
 		header.Countdown.Visible = timed
 
@@ -81,7 +83,7 @@ return function(parent: ScreenGui): Notify
 
 		if actions then
 			for i, action in actions do
-				const button = Prefabs.CreateAction(action.Text, i, action_count)
+				const button = Prefabs.CreateAction(Locale.t(action.Text), i, action_count)
 				button.Parent = notification.Actions
 
 				button.Activated:Once(function()
@@ -89,7 +91,7 @@ return function(parent: ScreenGui): Notify
 					const ok, err = pcall(action.Callback)
 
 					if not ok then
-						notify("Action Failed", `Notification action failed: {err}`, { Type = "error" })
+						notify("Action Failed", string.format("Ошибка действия уведомления: %s", tostring(err)), { Type = "error" })
 					end
 				end)
 			end
@@ -98,7 +100,7 @@ return function(parent: ScreenGui): Notify
 		if timed then
 			const end_time = os.clock() + duration
 			local seconds = math.ceil(duration)
-			header.Countdown.Text = `{seconds}s`
+			header.Countdown.Text = `{seconds}с`
 
 			const timer = RunService.Heartbeat:Connect(function()
 				const remaining = end_time - os.clock()
@@ -112,7 +114,7 @@ return function(parent: ScreenGui): Notify
 
 				if next_seconds ~= seconds then
 					seconds = next_seconds
-					header.Countdown.Text = `{seconds}s`
+					header.Countdown.Text = `{seconds}с`
 				end
 			end)
 

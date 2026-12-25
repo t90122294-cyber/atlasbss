@@ -1,4 +1,5 @@
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const AddCorner = Utils.AddCorner
 
 const TweenService = require("@s/services").TweenService
@@ -21,10 +22,10 @@ const function clone_bar()
 	bar.Active = true
 	bar.BorderSizePixel = 0
 	bar.ClipsDescendants = true
-	const corner = AddCorner(bar, 4)
+	const corner = AddCorner(bar, 6)
 	corner.BottomLeftRadius = UDim.new(0, 0)
 	corner.BottomRightRadius = UDim.new(0, 0)
-	bar.Size = UDim2.new(1, 0, 0, 25)
+	bar.Size = UDim2.new(1, 0, 0, 34)
 
 	const title = Instance.new("TextLabel")
 	title.BackgroundTransparency = 1
@@ -32,15 +33,16 @@ const function clone_bar()
 	title.TextColor3 = Color3.new(1, 1, 1)
 	title.TextSize = 14
 	title.TextXAlignment = Enum.TextXAlignment.Left
-	title.Position = UDim2.fromOffset(10, -1.5)
-	title.Size = UDim2.new(1, -45, 1, 0)
+	title.TextTruncate = Enum.TextTruncate.AtEnd
+	title.Position = UDim2.fromOffset(10, 0)
+	title.Size = UDim2.new(1, -130, 1, 0)
 	title.Parent = bar
 
 	const indicator = Instance.new("ImageButton")
 	indicator.BackgroundTransparency = 1
 	indicator.Image = Utils.Indicator
 	indicator.Rotation = 90
-	indicator.Position = UDim2.new(1, -25, 0, 2.5)
+	indicator.Position = UDim2.new(1, -25, 0, 7)
 	indicator.Size = UDim2.fromOffset(20, 20)
 	indicator.Parent = bar
 
@@ -53,7 +55,7 @@ return function(parent: GuiObject, title: string, on_toggle: (boolean) -> Tween?
 	Utils.BindMainColor(Bar)
 
 	const title_label = Bar.TextLabel
-	title_label.Text = title
+	title_label.Text = Locale.t(title)
 
 	do -- Drag
 		const drag = Instance.new("UIDragDetector")
@@ -108,10 +110,10 @@ return function(parent: GuiObject, title: string, on_toggle: (boolean) -> Tween?
 				outline.AnchorPoint = parent.AnchorPoint
 				outline.Position = parent.Position
 				outline.Size = parent.Size
-				AddCorner(outline, 5)
+				AddCorner(outline, 6)
 
 				const stroke = Instance.new("UIStroke")
-				stroke.Color = Color3.fromRGB(170, 195, 235)
+				stroke.Color = Utils.MainColor()
 				stroke.Thickness = 2
 				stroke.Parent = outline
 
@@ -153,8 +155,8 @@ return function(parent: GuiObject, title: string, on_toggle: (boolean) -> Tween?
 			Rotation = if collapsed then 180 else 90,
 		}):Play()
 
-		ui_corner.BottomLeftRadius = UDim.new(0, if collapsed then 4 else 0)
-		ui_corner.BottomRightRadius = UDim.new(0, if collapsed then 4 else 0)
+		ui_corner.BottomLeftRadius = UDim.new(0, if collapsed then 6 else 0)
+		ui_corner.BottomRightRadius = UDim.new(0, if collapsed then 6 else 0)
 		on_toggle(collapsed)
 	end
 

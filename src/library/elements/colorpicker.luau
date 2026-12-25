@@ -13,6 +13,7 @@ const CreateTextBox = require("@s/library/elements/textbox")
 
 const ShowIf = require("@s/library/show_if")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const ORIGINAL = Utils.OriginalColor
 local colorpicker_instance: Frame?
 
@@ -89,7 +90,7 @@ return function(
 			return
 		end
 
-		const modal = CreateModal(ui.Screen, ui.Main, "Color Picker")
+		const modal = CreateModal(ui.Screen, ui.Main, Locale.t("Color Picker"))
 		modal_frame = modal.Instance
 
 		modal.Box.TextBox:Destroy()
@@ -205,7 +206,7 @@ return function(
 		end)
 
 		update_from_hsv(current_h, current_s, current_v)
-		const reset_btn = CreateBarButton(modal.Bar, "Reset", UDim2.new(1, -155, 0, 3.5))
+		const reset_btn = CreateBarButton(modal.Bar, "Reset", UDim2.new(1, -74, 0, 5))
 
 		reset_btn.Activated:Connect(function()
 			if update_from_hsv then

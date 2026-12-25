@@ -8,6 +8,7 @@ const TweenService = Services.TweenService
 const CreateConfirm = require("@s/library/features/confirm")
 const ShowIf = require("@s/library/show_if")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const AddCorner = Utils.AddCorner
 
 const CLICK_EFFECT = "rbxassetid://266543268"
@@ -24,19 +25,20 @@ return function(parent: Instance, title: string, id: string?, options: Types.But
 		button.Font = Enum.Font.GothamBold
 		button.TextColor3 = Color3.new(1, 1, 1)
 		button.TextSize = 13
-		button.Size = UDim2.fromOffset(91, 20)
-		AddCorner(button, 4)
+		button.Size = UDim2.fromOffset(91, 26)
+		AddCorner(button, 5)
+		Utils.AddStroke(button, Color3.fromRGB(90, 105, 135), 1)
 	end
 
 	const instance = button_instance:Clone()
 	Utils.BindMainColor(instance)
-	instance.Text = title
+	instance.Text = Locale.t(title)
 
 	const confirm_msg = if options then options.Confirm else nil
 	const confirm = if confirm_msg then CreateConfirm(title, confirm_msg) else nil
 
-	const label_width = TextService:GetTextSize(title, 13, Enum.Font.GothamBold, Vector2.new(300, 0)).X + 20
-	instance.Size = UDim2.fromOffset(label_width, 20)
+	const label_width = TextService:GetTextSize(instance.Text, 13, Enum.Font.GothamBold, Vector2.new(300, 0)).X + 22
+	instance.Size = UDim2.fromOffset(label_width, 26)
 
 	instance.Activated:Connect(function()
 		const circle = Instance.new("ImageLabel")

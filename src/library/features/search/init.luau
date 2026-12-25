@@ -10,6 +10,7 @@ const CreateFolder = require("@s/library/elements/folder")
 
 const Utils = require("@s/library/utils")
 const Prefabs = require("@s/library/features/search/prefabs")
+const Locale = require("@s/locale/ru")
 
 const MAX_RESULTS = 50
 export type SearchKind = "Button" | "Switch" | "Dropdown" | "Slider" | "TextBox" | "ColorPicker"
@@ -42,7 +43,7 @@ return function(ui: Types.UI): Search
 	search_tab.Button:Destroy()
 
 	const page = search_tab.Left
-	const search_folder = CreateFolder(search_tab, "Search Results", page.Frame, nil, { Enabled = true })
+	const search_folder = CreateFolder(search_tab, Locale.t("Search Results"), page.Frame, nil, { Enabled = true })
 
 	const results_box = search_folder.Box
 	const contents = Prefabs.CreateContents(results_box)
@@ -100,7 +101,7 @@ return function(ui: Types.UI): Search
 		shown = 0
 
 		if search_query == "" then
-			result_count.Text = "Search settings by name or section"
+			result_count.Text = Locale.t("Search settings by name or section")
 		else
 			local total = 0
 			for _, item in items do
@@ -151,28 +152,30 @@ return function(ui: Types.UI): Search
 				const value = if id then StateConfig[id] else nil
 
 				if value == nil then
-					button.Value.Text = item.Kind
+					button.Value.Text = Locale.kind(item.Kind)
 				elseif type(value) == "boolean" then
-					button.Value.Text = if value then "On" else "Off"
+					button.Value.Text = if value then Locale.t("On") else Locale.t("Off")
 				elseif type(value) == "table" then
 					const selected = {}
 					for key, enabled in value do
 						if enabled then
-							table.insert(selected, key)
+							table.insert(selected, Locale.option(key))
 						end
 					end
 
 					table.sort(selected)
-					button.Value.Text = if #selected > 0 then table.concat(selected, ", ") else "None"
+					button.Value.Text = if #selected > 0 then table.concat(selected, ", ") else Locale.t("None")
+				elseif type(value) == "string" then
+					button.Value.Text = Locale.option(value)
 				else
 					button.Value.Text = tostring(value)
 				end
 			end
 
 			result_count.Text = if shown == 0
-				then "No matching pages or settings"
-				elseif total > shown then `{shown} of {total} result(s)`
-				else `{total} result(s) across the menu`
+				then Locale.t("No matching pages or settings")
+				elseif total > shown then string.format("Показано %d из %d результатов", shown, total)
+				else string.format("Найдено результатов: %d", total)
 		end
 
 		for slot = shown + 1, old_shown do

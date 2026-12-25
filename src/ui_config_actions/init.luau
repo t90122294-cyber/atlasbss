@@ -1,4 +1,7 @@
 require("@s/ui_config_actions/1.home")
+require("@s/ui_config_actions/12.beesmas")
+require("@s/ui_config_actions/13.extras")
+require("@s/ui_config_actions/14.safety")
 require("@s/ui_config_actions/2.farming")
 require("@s/ui_config_actions/3.combat")
 require("@s/ui_config_actions/4.quests")

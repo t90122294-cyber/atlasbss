@@ -162,36 +162,75 @@ const function payload_position(payload: any): Vector3?
 	return nil
 end
 
+const KEYWORDS = {
+	"anomaly",
+	"bramble",
+	"bamboo",
+	"beam",
+	"rose",
+	"sunflower",
+	"minigame",
+	"shoot",
+}
+
+const function matches_keyword(name: string): boolean
+	const ok, result = pcall(function()
+		if type(name) ~= "string" then
+			return false
+		end
+		const lower = string.lower(name)
+		for _, keyword in KEYWORDS do
+			if string.find(lower, keyword, 1, true) then
+				return true
+			end
+		end
+		return false
+	end)
+	return ok and result == true
+end
+
 const function classify_name(name: string): AnomalyInfo?
-	const ok, lower = pcall(string.lower, name)
-	if not ok then
+	const ok, result = pcall(function()
+		if type(name) ~= "string" or not matches_keyword(name) then
+			return nil
+		end
+		const lower = string.lower(name)
+		if string.find(lower, "bamboo", 1, true) or string.find(lower, "minigame", 1, true) or string.find(lower, "shoot", 1, true) then
+			return { Kind = "BambooMinigame", Field = "Bamboo Field" }
+		end
+		if string.find(lower, "bramble", 1, true) or string.find(lower, "rose", 1, true) then
+			return { Kind = "BrambleAnomaly", Field = "Rose Field" }
+		end
+		if string.find(lower, "sunflower", 1, true) or string.find(lower, "beam", 1, true) then
+			return { Kind = "SunflowerBeamsAnomaly", Field = "Sunflower Field" }
+		end
 		return nil
-	end
-	if string.find(lower, "bamboo", 1, true) or string.find(lower, "minigame", 1, true) or string.find(lower, "shoot", 1, true) then
-		return { Kind = "BambooMinigame", Field = "Bamboo Field" }
-	end
-	if string.find(lower, "bramble", 1, true) or string.find(lower, "rose", 1, true) then
-		return { Kind = "BrambleAnomaly", Field = "Rose Field" }
-	end
-	if string.find(lower, "sunflower", 1, true) or string.find(lower, "beam", 1, true) then
-		return { Kind = "SunflowerBeamsAnomaly", Field = "Sunflower Field" }
+	end)
+	if ok and type(result) == "table" then
+		return result
 	end
 	return nil
 end
 
 const function classify_attr(info: unknown): AnomalyInfo?
-	if type(info) ~= "string" then
+	const ok, result = pcall(function()
+		if type(info) ~= "string" or not matches_keyword(info) then
+			return nil
+		end
+		const lower = string.lower(info)
+		if string.find(lower, "sunflower", 1, true) or string.find(lower, "beam", 1, true) then
+			return { Kind = "SunflowerBeamsAnomaly", Field = "Sunflower Field" }
+		end
+		if string.find(lower, "rose", 1, true) or string.find(lower, "bramble", 1, true) then
+			return { Kind = "BrambleAnomaly", Field = "Rose Field" }
+		end
+		if string.find(lower, "bamboo", 1, true) or string.find(lower, "shoot", 1, true) or string.find(lower, "minigame", 1, true) then
+			return { Kind = "BambooMinigame", Field = "Bamboo Field" }
+		end
 		return nil
-	end
-	const lower = string.lower(info)
-	if string.find(lower, "sunflower", 1, true) or string.find(lower, "beam", 1, true) then
-		return { Kind = "SunflowerBeamsAnomaly", Field = "Sunflower Field" }
-	end
-	if string.find(lower, "rose", 1, true) or string.find(lower, "bramble", 1, true) then
-		return { Kind = "BrambleAnomaly", Field = "Rose Field" }
-	end
-	if string.find(lower, "bamboo", 1, true) or string.find(lower, "shoot", 1, true) or string.find(lower, "minigame", 1, true) then
-		return { Kind = "BambooMinigame", Field = "Bamboo Field" }
+	end)
+	if ok and type(result) == "table" then
+		return result
 	end
 	return nil
 end

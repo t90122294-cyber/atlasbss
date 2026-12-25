@@ -9,6 +9,7 @@ const StateConfig = Config.State
 const CreateConfirm = require("@s/library/features/confirm")
 const ShowIf = require("@s/library/show_if")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const AddCorner = Utils.AddCorner
 
 const GROUP_ID = 3982592
@@ -20,7 +21,7 @@ const function clone_switch()
 		switch_instance = frame
 
 		frame.BackgroundTransparency = 1
-		frame.Size = UDim2.new(1, -20, 0, 20)
+		frame.Size = UDim2.new(1, -20, 0, 26)
 
 		const switch = Instance.new("TextButton")
 		switch.AutoButtonColor = false
@@ -29,8 +30,9 @@ const function clone_switch()
 		switch.Font = Enum.Font.SourceSans
 		switch.TextColor3 = Color3.new(1, 1, 1)
 		switch.TextSize = 18
-		switch.Size = UDim2.fromOffset(20, 20)
-		AddCorner(switch, 4)
+		switch.Size = UDim2.fromOffset(26, 26)
+		AddCorner(switch, 6)
+		Utils.AddStroke(switch, Color3.fromRGB(120, 140, 180), 1)
 		switch.Parent = frame
 
 		const label = Instance.new("TextLabel")
@@ -39,8 +41,8 @@ const function clone_switch()
 		label.TextColor3 = Color3.fromRGB(200, 200, 200)
 		label.TextSize = 13
 		label.TextXAlignment = Enum.TextXAlignment.Left
-		label.Position = UDim2.fromOffset(25, 0)
-		label.Size = UDim2.fromOffset(0, 20)
+		label.Position = UDim2.fromOffset(31, 0)
+		label.Size = UDim2.fromOffset(0, 26)
 		label.Parent = switch
 	end
 
@@ -65,13 +67,13 @@ return function(
 
 	const confirm_msg = if options then options.Confirm else nil
 	const confirm_on = if options then options.ConfirmOn else nil
-	const confirm = if confirm_msg then CreateConfirm(title, confirm_msg, confirm_on) else nil
+	const confirm = if confirm_msg then CreateConfirm(Locale.t(title), confirm_msg, confirm_on) else nil
 
 	const text_btn = instance.TextButton
 	Utils.BindMainColor(text_btn)
 
 	const text_label = text_btn.TextLabel
-	text_label.Text = title
+	text_label.Text = Locale.t(title)
 
 	const indent = if options then options.Indent else nil
 	const tooltip = if options then options.Tooltip else nil
@@ -81,7 +83,7 @@ return function(
 		const icon = Instance.new("ImageLabel")
 		icon.BackgroundTransparency = 1
 		icon.Image = Utils.IndentIcon
-		icon.Position = UDim2.fromOffset(5, 4)
+		icon.Position = UDim2.fromOffset(5, 7)
 		icon.Size = UDim2.fromOffset(12, 12)
 		icon.Parent = instance
 		text_btn.Position = UDim2.fromOffset(22, 0)
@@ -93,21 +95,21 @@ return function(
 		indicator.BackgroundTransparency = 1
 		indicator.Image = "rbxassetid://10723415903"
 		indicator.ImageTransparency = 0.5
-		indicator.Position = UDim2.new(1, if settings_action then -39 else -15, 0, 2.5)
+		indicator.Position = UDim2.new(1, if settings_action then -42 else -17, 0, 5.5)
 		indicator.Size = UDim2.fromOffset(15, 15)
 		indicator.Parent = instance
 
 		indicator.Activated:Connect(function()
 			const notify = assert(State.Notify)
-			notify(title, tooltip)
+			notify(Locale.t(title), Locale.t(tooltip))
 		end)
 	end
 
 	if settings_action then
-		const label_x = if indent then 47 else 25
-		const right_inset = if tooltip then 43 else 24
+		const label_x = if indent then 53 else 31
+		const right_inset = if tooltip then 48 else 31
 		text_label.Position = UDim2.fromOffset(label_x, 0)
-		text_label.Size = UDim2.new(1, -label_x - right_inset, 0, 20)
+		text_label.Size = UDim2.new(1, -label_x - right_inset, 0, 26)
 		text_label.Parent = instance
 
 		const button = Instance.new("TextButton")
@@ -116,16 +118,16 @@ return function(
 		button.BackgroundTransparency = 0.35
 		button.BorderSizePixel = 0
 		button.Text = ""
-		button.Position = UDim2.new(1, -13, 0, 0)
-		button.Size = UDim2.fromOffset(20, 20)
-		AddCorner(button, 4)
+		button.Position = UDim2.new(1, -26, 0, 0)
+		button.Size = UDim2.fromOffset(26, 26)
+		AddCorner(button, 6)
 		button.Parent = instance
 
 		const image = Instance.new("ImageLabel")
 		image.BackgroundTransparency = 1
 		image.Image = Utils.SettingsIcon
 		image.ImageColor3 = Color3.fromRGB(200, 200, 200)
-		image.Position = UDim2.fromOffset(3, 3)
+		image.Position = UDim2.fromOffset(6, 6)
 		image.Size = UDim2.fromOffset(14, 14)
 		image.Parent = button
 
@@ -160,7 +162,7 @@ return function(
 		local message: string?
 
 		if options.Cannon and not StateConfig.cannon then
-			message = "You must enable the red cannon"
+			message = Locale.t("You must enable the red cannon")
 		elseif options.Bee then
 			--todo hive features
 			--[[ const bees = Config.State.hive_bee
@@ -178,13 +180,13 @@ return function(
 			end
 
 			if not joined then
-				message = "You must join the bss group"
+				message = Locale.t("You must join the bss group")
 			end
 		end
 
 		if message then
 			const notify = assert(State.Notify)
-			notify(title, message, { Type = "warning" })
+			notify(Locale.t(title), Locale.t(message), { Type = "warning" })
 			return false
 		end
 

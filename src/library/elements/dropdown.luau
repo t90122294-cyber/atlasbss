@@ -6,6 +6,7 @@ const TweenService = Services.TweenService
 
 const ShowIf = require("@s/library/show_if")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const AddCorner = Utils.AddCorner
 const AddPadding = Utils.AddPadding
 const AddListLayout = Utils.AddListLayout
@@ -69,7 +70,7 @@ const function clone_dropdown()
 
 		frame.BackgroundTransparency = 1
 		frame.ClipsDescendants = false
-		frame.Size = UDim2.fromOffset(200, 20)
+		frame.Size = UDim2.fromOffset(200, 26)
 
 		const button = Instance.new("TextButton")
 		button.AutoButtonColor = false
@@ -79,15 +80,17 @@ const function clone_dropdown()
 		button.TextColor3 = Color3.fromRGB(200, 200, 200)
 		button.TextSize = 13
 		button.TextXAlignment = Enum.TextXAlignment.Left
-		button.Size = UDim2.new(1, 0, 0, 20)
-		AddCorner(button, 4)
+		button.TextTruncate = Enum.TextTruncate.AtEnd
+		button.Size = UDim2.new(1, 0, 0, 26)
+		AddCorner(button, 5)
+		Utils.AddStroke(button, Color3.fromRGB(52, 60, 80), 1)
 		button.Parent = frame
 
 		const indicator = Instance.new("ImageLabel")
 		indicator.BackgroundTransparency = 1
 		indicator.Image = Utils.Indicator
 		indicator.Rotation = 180
-		indicator.Position = UDim2.new(1, -20, 0, 3)
+		indicator.Position = UDim2.new(1, -21, 0, 6)
 		indicator.Size = UDim2.fromOffset(15, 15)
 		indicator.Parent = button
 
@@ -116,9 +119,12 @@ const function clone_dropdown()
 		const box = Instance.new("Frame")
 		box.BackgroundColor3 = Utils.ObjectColor
 		box.BorderSizePixel = 0
-		box.Position = UDim2.fromOffset(0, 24)
-		box.Size = UDim2.new(1, 0, 1, -20)
-		AddCorner(box, 4)
+		box.Position = UDim2.fromOffset(0, 28)
+		box.Size = UDim2.new(1, 0, 0, 0)
+		AddCorner(box, 5)
+		Utils.AddStroke(box, Color3.fromRGB(52, 60, 80), 1)
+		box.ZIndex = 5
+		box.ClipsDescendants = true
 		box.Parent = frame
 
 		const search_box = Instance.new("TextBox")
@@ -126,15 +132,16 @@ const function clone_dropdown()
 		search_box.BorderSizePixel = 0
 		search_box.Font = Enum.Font.GothamMedium
 		search_box.PlaceholderColor3 = Color3.fromRGB(165, 165, 165)
-		search_box.PlaceholderText = "Search..."
+		search_box.PlaceholderText = Locale.t("Search...")
 		search_box.TextColor3 = Color3.fromRGB(200, 200, 200)
 		search_box.TextSize = 13
 		search_box.TextXAlignment = Enum.TextXAlignment.Left
 		search_box.Text = ""
-		search_box.Position = UDim2.fromOffset(4, 4)
-		search_box.Size = UDim2.new(1, -8, 0, 20)
+		search_box.Position = UDim2.fromOffset(4, 3)
+		search_box.Size = UDim2.new(1, -8, 0, 22)
+		search_box.ZIndex = 6
 		search_box.Visible = false
-		AddCorner(search_box, 4)
+		AddCorner(search_box, 5)
 		AddPadding(search_box, { Left = 7 })
 		search_box.Parent = box
 
@@ -147,7 +154,8 @@ const function clone_dropdown()
 		list.ScrollingEnabled = false
 		list.Size = UDim2.fromScale(1, 1)
 		list.Visible = false
-		AddCorner(list, 4)
+		list.ZIndex = 6
+		AddCorner(list, 5)
 		AddListLayout(list, 0)
 		list.Parent = box
 	end
@@ -184,10 +192,11 @@ const function clone_option()
 	button.BorderSizePixel = 0
 	button.Font = Enum.Font.GothamBold
 	button.TextColor3 = Color3.fromRGB(200, 200, 200)
-	button.TextSize = 14
+	button.TextSize = 13
 	button.TextXAlignment = Enum.TextXAlignment.Left
-	button.Size = UDim2.new(1, 0, 0, 20)
-	AddCorner(button, 4)
+	button.TextTruncate = Enum.TextTruncate.AtEnd
+	button.Size = UDim2.new(1, 0, 0, 24)
+	AddCorner(button, 5)
 
 	option_instance = button
 	return button:Clone()
@@ -256,20 +265,20 @@ return function(
 	const search_box = box.TextBox
 
 	if settings.Full then
-		instance.Size = UDim2.new(1, -20, 0, 20)
+		instance.Size = UDim2.new(1, -20, 0, 26)
 	elseif settings.Width then
-		instance.Size = UDim2.fromOffset(settings.Width, 20)
+		instance.Size = UDim2.fromOffset(settings.Width, 26)
 	end
 
 	if indent then
 		const icon = Instance.new("ImageLabel")
 		icon.BackgroundTransparency = 1
 		icon.Image = Utils.IndentIcon
-		icon.Position = UDim2.fromOffset(5, 4)
+		icon.Position = UDim2.fromOffset(5, 7)
 		icon.Size = UDim2.fromOffset(12, 12)
 		icon.Parent = instance
 
-		box.Position = UDim2.fromOffset(22, 24)
+		box.Position = UDim2.fromOffset(22, 28)
 		button.Position = UDim2.fromOffset(22, 0)
 	end
 
@@ -300,10 +309,10 @@ return function(
 
 			badge.Visible = true
 			badge_label.Text = `{count}/{#choices}`
-			button.Text = `   {title}`
+			button.Text = `   {Locale.t(title)}`
 		else
 			const selected = if type(current_value) == "string" then current_value else nil
-			button.Text = if selected then `   {title}: {selected}` else `   {title}`
+			button.Text = if selected then `   {Locale.t(title)}: {Locale.option(selected)}` else `   {Locale.t(title)}`
 		end
 
 		for _, option_btn in option_buttons do
@@ -313,7 +322,7 @@ return function(
 
 			const text = if selected then SELECTED_ICON else "      "
 			const icon_padding = if icon and selected then "     " else ""
-			option_btn.Text = text .. icon_padding .. value
+			option_btn.Text = text .. icon_padding .. Locale.option(value)
 
 			if icon then
 				icon.Position = UDim2.new(0, if selected then 20 else 5, 0.5, -7.5)
@@ -361,20 +370,20 @@ return function(
 		}):Play()
 
 		const has_search = #choices > 8
-		const content_height = if open then visible_count * 20 else 0
-		const list_height = math.min(content_height, 160)
+		const content_height = if open then visible_count * 24 else 0
+		const list_height = math.min(content_height, 180)
 		list.Size = UDim2.new(1, 0, 0, list_height)
 		update_scroll(content_height, list_height)
 
-		list.Position = UDim2.fromOffset(0, if has_search then 28 else 0)
+		list.Position = UDim2.fromOffset(0, if has_search then 30 else 0)
 		search_box.Visible = open and has_search
 		list.Visible = open
 
-		const open_box_height = (if has_search then 28 else 0) + list_height
+		const open_box_height = (if has_search then 30 else 0) + list_height
 		box.Size = UDim2.new(1, 0, 0, if open then open_box_height else 0)
 
 		-- stylua: ignore start
-		const target_height = if open then 24 + open_box_height else 20
+		const target_height = if open then 28 + open_box_height else 26
 		if on_height_changed then on_height_changed(target_height) end
 		-- stylua: ignore end
 
@@ -420,7 +429,7 @@ return function(
 			if is_open then
 				search_query = string.lower(search_box.Text)
 				apply_filter()
-				update_scroll(visible_count * 20, list.Size.Y.Offset)
+				update_scroll(visible_count * 24, list.Size.Y.Offset)
 			end
 		end)
 
@@ -478,7 +487,7 @@ return function(
 
 			for index, value in choices do
 				if has_search then
-					search_labels[index] = string.lower(value)
+					search_labels[index] = string.lower(`{value} {Locale.option(value)}`)
 				end
 
 				const old_option_btn = existing[value]
@@ -493,6 +502,7 @@ return function(
 					option_btn.Name = value
 					Utils.BindMainColor(option_btn)
 					option_btn.LayoutOrder = index
+					option_btn.ZIndex = 7
 					option_btn.Parent = list
 
 					if settings.Field or settings.Planter or settings.Drives then
@@ -507,13 +517,13 @@ return function(
 							icon.Image = image
 							icon.Position = UDim2.new(0, if is_selected(value) then 20 else 5, 0.5, -7.5)
 							icon.Size = UDim2.fromOffset(15, 15)
-							icon.ZIndex = 2
+							icon.ZIndex = 8
 							icon.Parent = option_btn
 						end
 					end
 
 					-- stylua: ignore start
-					option_btn.MouseEnter:Connect(function() option_btn.BackgroundTransparency = 0 end)
+					option_btn.MouseEnter:Connect(function() option_btn.BackgroundTransparency = 0.15 end)
 					option_btn.MouseLeave:Connect(function() option_btn.BackgroundTransparency = 1 end)
 					-- stylua: ignore end
 

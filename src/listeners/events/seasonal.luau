@@ -23,6 +23,11 @@ const KEYWORDS = {
 	"stocking",
 	"gingerbread",
 	"ornament",
+	"flake",
+	"present",
+	"feast",
+	"samovar",
+	"candles",
 }
 
 const EXACT_NAMES: { [string]: boolean } = {
@@ -77,6 +82,13 @@ const FX_KEYWORDS = {
 	"gift",
 	"wreath",
 	"ornament",
+	"flake",
+	"present",
+	"stocking",
+	"gingerbread",
+	"feast",
+	"samovar",
+	"candles",
 }
 
 const base_containers: { [Instance]: boolean } = {}
@@ -112,38 +124,41 @@ const function disconnect_instance(instance: Instance)
 end
 
 const function match_name(name: string): boolean
-	if type(name) ~= "string" then
-		return false
-	end
-	if EXACT_NAMES[name] then
-		return true
-	end
-	const ok, lower = pcall(string.lower, name)
-	if not ok then
-		return false
-	end
-	for _, keyword in KEYWORDS do
-		if string.find(lower, keyword, 1, true) then
+	const ok, result = pcall(function()
+		if type(name) ~= "string" then
+			return false
+		end
+		if EXACT_NAMES[name] then
 			return true
 		end
-	end
-	return false
+		const lower = string.lower(name)
+		for _, keyword in KEYWORDS do
+			if string.find(lower, keyword, 1, true) then
+				return true
+			end
+		end
+		return false
+	end)
+	return ok and result == true
 end
 
 const function match_fx_name(name: string): boolean
-	if SEASONAL_FX[name] then
-		return true
-	end
-	const ok, lower = pcall(string.lower, name)
-	if not ok then
-		return false
-	end
-	for _, keyword in FX_KEYWORDS do
-		if string.find(lower, keyword, 1, true) then
+	const ok, result = pcall(function()
+		if type(name) ~= "string" then
+			return false
+		end
+		if SEASONAL_FX[name] then
 			return true
 		end
-	end
-	return false
+		const lower = string.lower(name)
+		for _, keyword in FX_KEYWORDS do
+			if string.find(lower, keyword, 1, true) then
+				return true
+			end
+		end
+		return false
+	end)
+	return ok and result == true
 end
 
 const function get_position(instance: Instance): Vector3?

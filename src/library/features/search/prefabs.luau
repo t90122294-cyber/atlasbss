@@ -1,6 +1,7 @@
 const Utils = require("@s/library/utils")
 const AddCorner = Utils.AddCorner
 const AddPadding = Utils.AddPadding
+const Locale = require("@s/locale/ru")
 local result_instance: any?
 
 const function CreateContents(parent: Frame)
@@ -10,11 +11,11 @@ const function CreateContents(parent: Frame)
 	text_box.ClearTextOnFocus = false
 	text_box.Font = Enum.Font.GothamMedium
 	text_box.PlaceholderColor3 = Color3.fromRGB(200, 200, 200)
-	text_box.PlaceholderText = "Placeholder..."
+	text_box.PlaceholderText = Locale.t("Search...")
 	text_box.TextColor3 = Color3.fromRGB(200, 200, 200)
 	text_box.TextSize = 13
 	text_box.TextXAlignment = Enum.TextXAlignment.Left
-	text_box.Size = UDim2.new(1, -15, 0, 30)
+	text_box.Size = UDim2.new(1, -15, 0, 34)
 	AddCorner(text_box, 4)
 	AddPadding(text_box, { Left = 7 })
 	text_box.Parent = parent
@@ -25,8 +26,8 @@ const function CreateContents(parent: Frame)
 	result_count.TextColor3 = Color3.fromRGB(200, 200, 200)
 	result_count.TextSize = 13
 	result_count.TextXAlignment = Enum.TextXAlignment.Left
-	result_count.Text = "Search settings by name or section."
-	result_count.Size = UDim2.new(1, -15, 0, 16)
+	result_count.Text = Locale.t("Search settings by name or section.")
+	result_count.Size = UDim2.new(1, -15, 0, 18)
 	result_count.Parent = parent
 
 	return {

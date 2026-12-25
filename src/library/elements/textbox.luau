@@ -3,6 +3,7 @@ const Config = require("@s/core/config")
 
 const ShowIf = require("@s/library/show_if")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const AddCorner = Utils.AddCorner
 local textbox_instance: Frame?
 
@@ -13,8 +14,9 @@ const function clone_textbox()
 
 		frame.BackgroundColor3 = Utils.ObjectColor
 		frame.BorderSizePixel = 0
-		frame.Size = UDim2.new(1, -15, 0, 20)
-		AddCorner(frame, 4)
+		frame.Size = UDim2.new(1, -15, 0, 26)
+		AddCorner(frame, 5)
+		Utils.AddStroke(frame, Color3.fromRGB(52, 60, 80), 1)
 
 		const textbox = Instance.new("TextBox")
 		textbox.BackgroundTransparency = 1
@@ -53,13 +55,14 @@ return function(
 	const clear_mode = if options then options.Clear else nil
 
 	if width then
-		instance.Size = UDim2.fromOffset(width, 20)
+		instance.Size = UDim2.fromOffset(width, 26)
 	end
 
 	local text = if initial_value == nil then "" else tostring(initial_value)
+	const localized_placeholder = Locale.t(placeholder)
 
 	const function render_text(editing: boolean)
-		textbox.Text = if editing then text elseif text == "" then placeholder else `{placeholder}: {text}`
+		textbox.Text = if editing then text elseif text == "" then localized_placeholder else `{localized_placeholder}: {text}`
 	end
 
 	-- stylua: ignore start
@@ -102,12 +105,12 @@ return function(
 	if options and options.Indent then
 		frame = Instance.new("Frame")
 		frame.BackgroundTransparency = 1
-		frame.Size = if width then UDim2.fromOffset(width + 22, 20) else instance.Size
+		frame.Size = if width then UDim2.fromOffset(width + 22, 26) else instance.Size
 
 		const icon = Instance.new("ImageLabel")
 		icon.BackgroundTransparency = 1
 		icon.Image = Utils.IndentIcon
-		icon.Position = UDim2.fromOffset(5, 4)
+		icon.Position = UDim2.fromOffset(5, 7)
 		icon.Size = UDim2.fromOffset(12, 12)
 		icon.Parent = frame
 

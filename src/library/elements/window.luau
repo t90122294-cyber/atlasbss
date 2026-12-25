@@ -32,7 +32,7 @@ return function(
 	local collapsed = false
 
 	const function window_size(): UDim2
-		return UDim2.fromOffset(expanded_size.X, if collapsed then 25 else expanded_size.Y)
+		return UDim2.fromOffset(expanded_size.X, if collapsed then 34 else expanded_size.Y)
 	end
 
 	const on_size_changed = if options then options.OnSizeChanged else nil

@@ -2,22 +2,32 @@ const INDICATOR = "https://www.roblox.com/Thumbs/Asset.ashx?width=420&height=420
 const SETTINGS_ICON = "rbxassetid://10734950309"
 const INDENT_ICON = "rbxassetid://10709812485"
 
-local MAIN_COLOR = Color3.fromRGB(41, 74, 122)
+local MAIN_COLOR = Color3.fromRGB(70, 185, 255)
 const ORIGINAL_COLOR = MAIN_COLOR
 
-const BACKGROUND_COLOR = Color3.fromRGB(21, 22, 23)
-const MODAL_BACKGROUND_COLOR = Color3.fromRGB(27, 27, 29)
-const TABS_BACK_COLOR = Color3.fromRGB(30, 30, 30)
-const MODAL_TABS_BACK_COLOR = Color3.fromRGB(33, 33, 33)
-const FOLDER_COLOR = Color3.fromRGB(42, 42, 42)
-const OBJECT_COLOR = Color3.fromRGB(52, 53, 56)
-const OBJECT_LIGHT_COLOR = Color3.fromRGB(65, 67, 71)
+const BACKGROUND_COLOR = Color3.fromRGB(16, 18, 25)
+const MODAL_BACKGROUND_COLOR = Color3.fromRGB(20, 23, 32)
+const TABS_BACK_COLOR = Color3.fromRGB(20, 23, 32)
+const MODAL_TABS_BACK_COLOR = Color3.fromRGB(24, 27, 37)
+const FOLDER_COLOR = Color3.fromRGB(24, 27, 37)
+const OBJECT_COLOR = Color3.fromRGB(32, 36, 48)
+const OBJECT_LIGHT_COLOR = Color3.fromRGB(45, 50, 66)
+const STROKE_COLOR = Color3.fromRGB(42, 48, 64)
 
 const function AddCorner(parent: Instance, radius: number)
 	const corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, radius)
 	corner.Parent = parent
 	return corner
+end
+
+const function AddStroke(parent: Instance, color: Color3?, thickness: number?): UIStroke
+	const stroke = Instance.new("UIStroke")
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Color = color or STROKE_COLOR
+	stroke.Thickness = thickness or 1
+	stroke.Parent = parent
+	return stroke
 end
 
 const function AddListLayout(parent: Instance, padding: number)
@@ -91,6 +101,7 @@ return {
 	FolderColor = FOLDER_COLOR,
 	ObjectColor = OBJECT_COLOR,
 	ObjectLightColor = OBJECT_LIGHT_COLOR,
+	StrokeColor = STROKE_COLOR,
 
 	MainColor = function()
 		return MAIN_COLOR
@@ -100,6 +111,7 @@ return {
 	BindMainColor = BindMainColor,
 
 	AddCorner = AddCorner,
+	AddStroke = AddStroke,
 	AddListLayout = AddListLayout,
 	AddPadding = AddPadding,
 	CenteredPosition = CenteredPosition,

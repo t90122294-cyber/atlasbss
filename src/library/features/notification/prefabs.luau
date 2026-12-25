@@ -39,7 +39,8 @@ const function clone_notification()
 		frame.BackgroundTransparency = 0.05
 		frame.BorderSizePixel = 0
 		frame.Size = UDim2.fromScale(1, 0)
-		Utils.AddCorner(frame, 10)
+		Utils.AddCorner(frame, 12)
+		Utils.AddStroke(frame, Color3.fromRGB(48, 56, 76), 1)
 		Utils.AddPadding(frame, { Top = 14, Bottom = 14, Left = 14, Right = 14 })
 		Utils.AddListLayout(frame, 8)
 

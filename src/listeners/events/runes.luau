@@ -127,16 +127,19 @@ const function parse_id(value: any): number?
 end
 
 const function matches_keyword(name: string): boolean
-	const ok, lower = pcall(string.lower, name)
-	if not ok then
-		return false
-	end
-	for _, keyword in KEYWORDS do
-		if string.find(lower, keyword, 1, true) then
-			return true
+	const ok, result = pcall(function()
+		if type(name) ~= "string" then
+			return false
 		end
-	end
-	return false
+		const lower = string.lower(name)
+		for _, keyword in KEYWORDS do
+			if string.find(lower, keyword, 1, true) then
+				return true
+			end
+		end
+		return false
+	end)
+	return ok and result == true
 end
 
 const function parse_field(value: any): string?

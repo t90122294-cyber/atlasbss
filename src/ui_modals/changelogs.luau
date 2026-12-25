@@ -1,6 +1,7 @@
 const Types = require("@s/types")
 const CreateModal = require("@s/library/elements/modal")
 const Releases = require("@s/ui_modals/schema/changelogs")
+const Locale = require("@s/locale/ru")
 
 const function add_row(box: ScrollingFrame, text: string, heading: boolean)
 	const label = Instance.new("TextLabel")
@@ -25,17 +26,17 @@ return function(library: Types.UI)
 		return
 	end
 
-	const modal = CreateModal(library.Screen, library.Main, "Changelogs")
+	const modal = CreateModal(library.Screen, library.Main, Locale.t("Changelogs"))
 	modal_instance = modal.Instance
 
 	const box = modal.Box
 	box.TextBox:Destroy()
 
 	for _, release in Releases do
-		add_row(box, release.Version, true)
+		add_row(box, Locale.t(release.Version), true)
 
 		for _, change in release.Changes do
-			add_row(box, `• {change}`, false)
+			add_row(box, `• {Locale.t(change)}`, false)
 		end
 	end
 end

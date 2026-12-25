@@ -1,4 +1,48 @@
 const Types = require("@s/types")
+const Locale = require("@s/locale/ru")
+
+const function clone_options(options: any, overrides: { [string]: any }?): any
+	if not options then
+		return nil
+	end
+	const copy = table.clone(options)
+	if overrides then
+		for key, value in overrides do
+			copy[key] = value
+		end
+	end
+	return copy
+end
+
+const function translate_confirm(confirm: any): any
+	if type(confirm) == "string" then
+		return Locale.t(confirm)
+	elseif type(confirm) == "function" then
+		return function(): string
+			return Locale.t(confirm())
+		end
+	end
+	return confirm
+end
+
+const function translate_confirm_options(options: any): any
+	if not options then
+		return nil
+	end
+	return clone_options(options, {
+		Confirm = translate_confirm(options.Confirm),
+	})
+end
+
+const function translate_switch_options(options: any): any
+	if not options then
+		return nil
+	end
+	return clone_options(options, {
+		Confirm = translate_confirm(options.Confirm),
+		Tooltip = if options.Tooltip then Locale.t(options.Tooltip) else nil,
+	})
+end
 
 const function tab(
 	title: string,
@@ -7,7 +51,7 @@ const function tab(
 ): Types.SchemaTab
 	return {
 		Kind = "tab",
-		Title = title,
+		Title = Locale.t(title),
 		Icon = icon,
 		Children = children,
 	}
@@ -16,7 +60,7 @@ end
 const function nav_bar(title: string, children: { read Types.SchemaFolder? }): Types.SchemaNavBar
 	return {
 		Kind = "navbar",
-		Title = title,
+		Title = Locale.t(title),
 		Children = children,
 	}
 end
@@ -30,7 +74,7 @@ const function folder(
 ): Types.SchemaFolder
 	return {
 		Kind = "folder",
-		Title = title,
+		Title = Locale.t(title),
 		Children = children,
 		Options = options,
 	}
@@ -47,7 +91,7 @@ end
 const function label(text: string, id: string?, options: Types.LabelOptions?): Types.SchemaLabel
 	return {
 		Kind = "label",
-		Text = text,
+		Text = Locale.t(text),
 		ID = id,
 		Options = options,
 	}
@@ -58,9 +102,9 @@ end
 const function button(title: string, id: string?, options: Types.ButtonOptions?): Types.SchemaButton
 	return {
 		Kind = "button",
-		Title = title,
+		Title = Locale.t(title),
 		ID = id,
-		Options = options,
+		Options = translate_confirm_options(options),
 	}
 end
 
@@ -70,10 +114,10 @@ end
 const function switch(title: string, id: string, default: boolean?, options: Types.SwitchOptions?): Types.SchemaSwitch
 	return {
 		Kind = "switch",
-		Title = title,
+		Title = Locale.t(title),
 		ID = id,
 		Default = default,
-		Options = options,
+		Options = translate_switch_options(options),
 	}
 end
 
@@ -89,7 +133,7 @@ const function dropdown(
 ): Types.SchemaDropdown
 	return {
 		Kind = "dropdown",
-		Title = title,
+		Title = Locale.t(title),
 		ID = id,
 		Values = values,
 		Default = default,
@@ -109,7 +153,7 @@ const function slider(
 ): Types.SchemaSlider
 	return {
 		Kind = "slider",
-		Title = title,
+		Title = Locale.t(title),
 		ID = id,
 		Min = min,
 		Max = max,
@@ -127,7 +171,7 @@ const function textbox(
 ): Types.SchemaTextBox
 	return {
 		Kind = "textbox",
-		Title = title,
+		Title = Locale.t(title),
 		ID = id,
 		Default = default,
 		Options = options,
@@ -143,7 +187,7 @@ const function colorpicker(
 ): Types.SchemaColorPicker
 	return {
 		Kind = "colorpicker",
-		Title = title,
+		Title = Locale.t(title),
 		ID = id,
 		Default = default,
 		Options = options,

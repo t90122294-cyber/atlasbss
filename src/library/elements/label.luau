@@ -2,6 +2,7 @@ const Types = require("@s/types")
 const Config = require("@s/core/config")
 const ShowIf = require("@s/library/show_if")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 
 local label_instance: TextLabel
 
@@ -19,12 +20,12 @@ return function(parent: Instance, text: string, id: string?, options: Types.Labe
 	end
 
 	const label = label_instance:Clone()
-	label.Text = text
+	label.Text = Locale.t(text)
 
 	if id then
 		Config.GetEvents(id).Update = function(new_text)
 			if type(new_text) == "string" then
-				label.Text = new_text
+				label.Text = Locale.t(new_text)
 			end
 		end
 	end

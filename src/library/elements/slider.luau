@@ -4,6 +4,7 @@ const GetSliderValue = Config.GetSliderValue
 
 const ShowIf = require("@s/library/show_if")
 const Utils = require("@s/library/utils")
+const Locale = require("@s/locale/ru")
 const AddCorner = Utils.AddCorner
 
 const TEXT_BOX_WIDTH = 56
@@ -16,14 +17,15 @@ const function clone_slider()
 
 		frame.BackgroundColor3 = Utils.ObjectColor
 		frame.BorderSizePixel = 0
-		frame.Size = UDim2.new(1, -15, 0, 20)
-		AddCorner(frame, 4)
+		frame.Size = UDim2.new(1, -15, 0, 26)
+		AddCorner(frame, 5)
+		Utils.AddStroke(frame, Color3.fromRGB(52, 60, 80), 1)
 
 		const indicator = Instance.new("Frame")
 		indicator.BackgroundColor3 = Utils.ObjectLightColor
 		indicator.BorderSizePixel = 0
-		indicator.Size = UDim2.fromOffset(0, 20)
-		AddCorner(indicator, 4)
+		indicator.Size = UDim2.fromOffset(0, 26)
+		AddCorner(indicator, 5)
 		indicator.Parent = frame
 
 		const title = Instance.new("TextLabel")
@@ -33,16 +35,16 @@ const function clone_slider()
 		title.TextColor3 = Color3.fromRGB(200, 200, 200)
 		title.TextSize = 13
 		title.TextXAlignment = Enum.TextXAlignment.Left
-		title.Position = UDim2.new(0, 0, 0.5, -10)
-		title.Size = UDim2.fromOffset(0, 20)
+		title.Position = UDim2.new(0, 0, 0.5, -13)
+		title.Size = UDim2.fromOffset(0, 26)
 		title.Parent = frame
 
 		const value = title:Clone()
 		value.Name = "Value"
 		value.TextXAlignment = Enum.TextXAlignment.Right
 		value.Text = "0"
-		value.Position = UDim2.new(1, -50, 0.5, -10)
-		value.Size = UDim2.fromOffset(45, 20)
+		value.Position = UDim2.new(1, -50, 0.5, -13)
+		value.Size = UDim2.fromOffset(45, 26)
 		value.Parent = frame
 
 		const drag_frame = Instance.new("Frame")
@@ -63,8 +65,8 @@ const function clone_slider()
 		input.Font = title.Font
 		input.TextColor3 = title.TextColor3
 		input.TextSize = title.TextSize
-		input.Size = UDim2.fromOffset(TEXT_BOX_WIDTH - 4, 16)
-		input.Position = UDim2.new(1, -TEXT_BOX_WIDTH + 2, 0, 2)
+		input.Size = UDim2.fromOffset(TEXT_BOX_WIDTH - 4, 20)
+		input.Position = UDim2.new(1, -TEXT_BOX_WIDTH + 2, 0, 3)
 		AddCorner(input, 4)
 		input.Parent = frame
 	end
@@ -101,7 +103,7 @@ return function(
 	const text_box = instance.TextBox
 
 	const title_label = instance.Title
-	title_label.Text = `   {title}`
+	title_label.Text = `   {Locale.t(title)}`
 
 	const indent = if options then options.Indent else nil
 	const scale = if options then options.Scale else nil
@@ -112,9 +114,9 @@ return function(
 
 	const function apply_indicator_size()
 		if scale then
-			indicator.Size = UDim2.new(current_ratio, drag_frame.Size.X.Offset * current_ratio, 0, 20)
+			indicator.Size = UDim2.new(current_ratio, drag_frame.Size.X.Offset * current_ratio, 0, 26)
 		else
-			indicator.Size = UDim2.fromOffset(current_ratio * drag_frame.AbsoluteSize.X, 20)
+			indicator.Size = UDim2.fromOffset(current_ratio * drag_frame.AbsoluteSize.X, 26)
 		end
 	end
 
@@ -194,7 +196,7 @@ return function(
 		const icon = Instance.new("ImageLabel")
 		icon.BackgroundTransparency = 1
 		icon.Image = Utils.IndentIcon
-		icon.Position = UDim2.fromOffset(5, 4)
+		icon.Position = UDim2.fromOffset(5, 7)
 		icon.Size = UDim2.fromOffset(12, 12)
 		icon.Parent = row
 

@@ -1,1 +1,1 @@
-return "Atlas v1.3.0"
+return "Atlas 1.3 RU"

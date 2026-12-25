@@ -7,7 +7,7 @@ const function create_action_button(parent: GuiObject, name: string, x: number):
 	const button = CreateBarButton(parent, name, UDim2.fromOffset(x, 2))
 	button.Name = name .. "Button"
 	button.BackgroundTransparency = 0
-	button.Size = UDim2.fromOffset(60, 20)
+	button.Size = UDim2.fromOffset(66, 24)
 	return button
 end
 
@@ -19,12 +19,13 @@ const function CreateConsole()
 	main.BorderSizePixel = 0
 	main.ClipsDescendants = true
 	main.Visible = false
-	Utils.AddCorner(main, 5)
+	Utils.AddCorner(main, 6)
+	Utils.AddStroke(main, nil, 1)
 
 	const controls = Instance.new("Frame")
 	controls.Name = "Controls"
 	controls.BackgroundTransparency = 1
-	controls.Position = UDim2.fromOffset(5, 29)
+	controls.Position = UDim2.fromOffset(5, 39)
 	controls.Size = UDim2.new(1, -10, 0, 24)
 	controls.Parent = main
 
@@ -36,8 +37,8 @@ const function CreateConsole()
 	box.ElasticBehavior = Enum.ElasticBehavior.Never
 	box.ScrollBarThickness = 6
 	box.ScrollingDirection = Enum.ScrollingDirection.XY
-	box.Position = UDim2.fromOffset(5, 58)
-	box.Size = UDim2.new(1, -10, 1, -63)
+	box.Position = UDim2.fromOffset(5, 68)
+	box.Size = UDim2.new(1, -10, 1, -73)
 	const layout = Utils.AddListLayout(box, 4)
 	box.Parent = main
 
@@ -46,7 +47,7 @@ const function CreateConsole()
 		Box = box,
 		Layout = layout,
 		CopyButton = create_action_button(controls, "Copy", 0),
-		ClearButton = create_action_button(controls, "Clear", 64),
+		ClearButton = create_action_button(controls, "Clear", 70),
 	}
 end
 

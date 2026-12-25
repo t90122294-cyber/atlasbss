@@ -14,7 +14,13 @@ const StatTools2 = require(ReplicatedStorage.StatTools)
 const BuffTile = require(ReplicatedStorage.Gui.TileDisplay.BuffTile)
 const ClientMonsterTools = require(ReplicatedStorage.ClientMonsterTools)
 const LocalPlanters = require(ReplicatedStorage.LocalPlanters).CheckForNearbyHarvestablePlanters
-const IsBeesmas = Services.ReplicatedFirst.IsBeesmas.Value
+local IsBeesmas = false
+pcall(function()
+	const flag = Services.ReplicatedFirst:FindFirstChild("IsBeesmas")
+	if flag and flag:IsA("ValueBase") then
+		IsBeesmas = flag.Value == true
+	end
+end)
 
 const CameraTools = require(ReplicatedStorage.CameraTools)
 const LocalFlyingEntity = require(ReplicatedStorage.LocalFlyingEntity).new

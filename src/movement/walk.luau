@@ -5,6 +5,7 @@ const Services = require("@s/services")
 const UserInputService = Services.UserInputService
 const Heartbeat = Services.RunService.Heartbeat
 const PreRender = Services.RunService.PreRender
+const Humanizer = require("@s/features/humanizer")
 
 const function InAir(character: Model, humanoid: Humanoid): boolean
 	if humanoid.Jump then
@@ -63,7 +64,7 @@ const function MoveTowardFor(humanoid: Humanoid, root: BasePart, target: Vector3
 			return true
 		end
 
-		humanoid:Move(Vector3.new(dx, 0, dz).Unit, false)
+		Humanizer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		duration -= PreRender:Wait()
 	end
 
@@ -106,7 +107,7 @@ const function WalkTo(
 			break
 		end
 
-		humanoid:Move(Vector3.new(dx, 0, dz).Unit, false)
+		Humanizer.Move(humanoid, Vector3.new(dx, 0, dz).Unit)
 		const dt = PreRender:Wait()
 		elapsed += dt
 

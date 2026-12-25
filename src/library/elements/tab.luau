@@ -7,9 +7,9 @@ const AddCorner = Utils.AddCorner
 const AddPadding = Utils.AddPadding
 const AddListLayout = Utils.AddListLayout
 
-const PAGE_LEFT = 95
-const PAGE_TOP = 30
-const NAV_HEIGHT = 23
+const PAGE_LEFT = 110
+const PAGE_TOP = 68
+const NAV_HEIGHT = 26
 
 export type NavGroup = {
 	Button: TextButton,
@@ -46,12 +46,12 @@ const function clone_tab_button()
 	button.BackgroundTransparency = 0.96
 	button.BorderSizePixel = 0
 	button.Text = ""
-	button.Size = UDim2.new(1, 0, 0, 23)
-	AddCorner(button, 4)
+	button.Size = UDim2.new(1, 0, 0, 26)
+	AddCorner(button, 5)
 
 	const icon = Instance.new("ImageLabel")
 	icon.BackgroundTransparency = 1
-	icon.Position = UDim2.fromOffset(6, 6)
+	icon.Position = UDim2.fromOffset(8, 7)
 	icon.Size = UDim2.fromOffset(12, 12)
 	icon.Parent = button
 
@@ -59,10 +59,15 @@ const function clone_tab_button()
 	title.BackgroundTransparency = 1
 	title.Font = Enum.Font.GothamBold
 	title.TextColor3 = Color3.fromRGB(237, 237, 237)
-	title.TextSize = 11.5
+	title.TextSize = 12
+	title.TextScaled = true
 	title.TextXAlignment = Enum.TextXAlignment.Left
-	title.Position = UDim2.fromOffset(22, 0)
-	title.Size = UDim2.new(1, -24, 1, 0)
+	title.Position = UDim2.fromOffset(25, 0)
+	title.Size = UDim2.new(1, -29, 1, 0)
+	const title_limit = Instance.new("UITextSizeConstraint")
+	title_limit.MaxTextSize = 12
+	title_limit.MinTextSize = 7
+	title_limit.Parent = title
 	title.Parent = button
 
 	tab_btn_instance = button
@@ -85,13 +90,13 @@ const function clone_tab_page()
 	tab.VerticalScrollBarInset = Enum.ScrollBarInset.None
 	tab.Position = UDim2.fromOffset(PAGE_LEFT, PAGE_TOP)
 	tab.Size = UDim2.new(1, -PAGE_LEFT, 1, -PAGE_TOP)
-	AddPadding(tab, { Bottom = 5 })
+	AddPadding(tab, { Bottom = 8, Right = 6 })
 
 	const box = Instance.new("Frame")
 	box.BackgroundTransparency = 1
 	box.BorderSizePixel = 0
-	box.Size = UDim2.new(1, -5, 1, 0)
-	AddListLayout(box, 5)
+	box.Size = UDim2.new(1, -4, 1, 0)
+	AddListLayout(box, 6)
 	box.Parent = tab
 
 	tab_page_instance = tab
@@ -108,9 +113,9 @@ const function clone_nav_row(): Frame
 	row.BorderSizePixel = 0
 	row.ClipsDescendants = true
 	row.Position = UDim2.fromOffset(PAGE_LEFT, PAGE_TOP)
-	row.Size = UDim2.new(1, -PAGE_LEFT - 5, 0, NAV_HEIGHT)
+	row.Size = UDim2.new(1, -PAGE_LEFT - 6, 0, NAV_HEIGHT)
 	row.Visible = false
-	AddListLayout(row, 4).FillDirection = Enum.FillDirection.Horizontal
+	AddListLayout(row, 6).FillDirection = Enum.FillDirection.Horizontal
 
 	nav_row_instance = row
 	return row:Clone()
@@ -130,7 +135,8 @@ const function clone_nav_button(): TextButton
 	button.TextColor3 = Color3.fromRGB(237, 237, 237)
 	button.TextSize = 12
 	button.Size = UDim2.fromOffset(0, NAV_HEIGHT)
-	AddCorner(button, 4)
+	AddCorner(button, 5)
+	Utils.AddStroke(button, Color3.fromRGB(45, 52, 70), 1)
 	AddPadding(button, { Left = 9, Right = 9 })
 
 	nav_button_instance = button
@@ -185,7 +191,7 @@ return function(ui: Types.UI, title: string, icon: string?, use_right: boolean?,
 	button.MouseEnter:Connect(function()
 		const sel = State.SelectedTab
 		if not sel or sel.Index ~= tab_num then
-			tween_button(button, 0.9)
+			tween_button(button, 0.88)
 		end
 	end)
 
@@ -320,7 +326,7 @@ return function(ui: Types.UI, title: string, icon: string?, use_right: boolean?,
 		end
 
 		left_page.Visible = visible
-		tween_button(button, if visible then 0.85 else 0.96)
+		tween_button(button, if visible then 0.82 else 0.96)
 	end
 
 	const function Select()

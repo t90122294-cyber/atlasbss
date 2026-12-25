@@ -3,6 +3,7 @@ const RunService = require("@s/services").RunService
 
 const Serializer = require("@s/utils/leopard-syn")
 const Prefabs = require("@s/library/features/console/prefabs")
+const Locale = require("@s/locale/ru")
 
 const MAX_LOG_ROWS = 30
 const INFO_COLOR = Color3.new(1, 1, 1)
@@ -13,13 +14,13 @@ const TABLE_COLOR = Color3.fromRGB(200, 200, 255)
 const function format_values(...: unknown): string
 	-- stylua: ignore start
 	const count = select("#", ...)
-	if count == 1 then return tostring((...)) end
+	if count == 1 then return Locale.dynamic(tostring((...))) end
 	-- stylua: ignore end
 
 	const values = table.create(count)
 
 	for index = 1, count do
-		values[index] = tostring(select(index, ...))
+		values[index] = Locale.dynamic(tostring(select(index, ...)))
 	end
 
 	return table.concat(values, " ")
@@ -95,15 +96,15 @@ return function(box: ScrollingFrame, layout: UIListLayout)
 		end
 
 		if #lines == 0 then
-			notify("Console", "There is nothing to copy", { Type = "warning" })
+			notify(Locale.t("Console"), Locale.t("There is nothing to copy"), { Type = "warning" })
 			return
 		end
 
 		const ok, err = pcall(setclipboard, table.concat(lines, "\n"))
 		if ok then
-			notify("Console", "Console output copied", { Type = "success" })
+			notify(Locale.t("Console"), Locale.t("Console output copied"), { Type = "success" })
 		else
-			notify("Console", `Copy failed: {err}`, { Type = "error" })
+			notify(Locale.t("Console"), string.format("Ошибка копирования: %s", tostring(err)), { Type = "error" })
 		end
 	end
 
@@ -148,7 +149,7 @@ return function(box: ScrollingFrame, layout: UIListLayout)
 		if count == 0 then return end
 		-- stylua: ignore end
 
-		const timestamp = `[{os.date("%X")}] [Table] `
+		const timestamp = `[{os.date("%X")}] [Таблица] `
 		const lines: { string } = {}
 
 		for index = 1, count do
@@ -186,7 +187,7 @@ return function(box: ScrollingFrame, layout: UIListLayout)
 		end
 
 		if status_print and status_text then
-			print("Info", INFO_COLOR, status_text)
+			print("Инфо", INFO_COLOR, status_text)
 		end
 
 		const label = status_label or create_label()
@@ -214,9 +215,9 @@ return function(box: ScrollingFrame, layout: UIListLayout)
 	return {
 		Clear = clear,
 		Copy = copy,
-		Log = function(...) print("Info", INFO_COLOR, ...) end,
-		Warn = function(...) print("Warn", WARN_COLOR, ...) end,
-		Error = function(...) print("Error", ERROR_COLOR, ...) end,
+		Log = function(...) print("Инфо", INFO_COLOR, ...) end,
+		Warn = function(...) print("Предупр", WARN_COLOR, ...) end,
+		Error = function(...) print("Ошибка", ERROR_COLOR, ...) end,
 		Table = table_print,
 		Status = status,
 	}
