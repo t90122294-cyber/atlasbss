@@ -18,12 +18,14 @@ end, 10)
 if _G.loading then return end
 _G.loading = true
 
-if not require("@s/checks/executor_support")() then
+const SupportsExecutor = require("@s/checks/executor_support")
+if not SupportsExecutor() then
 	return
 end
 
 -- Informational only: prints place/server version, never stops startup.
-require("@s/checks/version")()
+const CheckVersion = require("@s/checks/version")
+CheckVersion()
 
 --this also loads other config actions
 const LibraryConfigActions = require("@s/ui_config_actions")

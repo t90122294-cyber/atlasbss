@@ -10,6 +10,7 @@ const StarterGui = Services.StarterGui
 local overlay: ScreenGui? = nil
 local is_enabled = false
 local syncing = false
+local Set: (enabled: boolean) -> ()
 
 const function random_name(): string
 	const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"
@@ -154,7 +155,7 @@ const function sync_config(enabled: boolean)
 	end)
 end
 
-const function Set(enabled: boolean)
+Set = function(enabled: boolean)
 	enabled = enabled == true
 	if syncing then
 		return

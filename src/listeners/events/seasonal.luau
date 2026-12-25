@@ -533,8 +533,8 @@ end
 
 const function on_generic_event(name: string)
 	return function(...)
+		const args = table.pack(...)
 		pcall(function()
-			const args = table.pack(...)
 			const position = position_from_value(args[1])
 			const event_data: { [string]: unknown } = { Count = args.n }
 			for i = 1, args.n do

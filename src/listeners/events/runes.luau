@@ -505,7 +505,7 @@ const function parse_model(instance: Instance): ModelInfo?
 	end
 
 	local cooldown: number? = nil
-	const cooldown_value = attr_ci(instance, "cooldown")
+	local cooldown_value = attr_ci(instance, "cooldown")
 	if cooldown_value == nil then
 		cooldown_value = child_value(instance, { "cooldown" })
 	end
@@ -1454,8 +1454,8 @@ const function on_activated(payload: any)
 end
 
 const function on_rune_event(...)
+	const args = table.pack(...)
 	const ok = pcall(function()
-		const args = table.pack(...)
 		const first = args[1]
 		local action: string? = nil
 		local payload: any = nil

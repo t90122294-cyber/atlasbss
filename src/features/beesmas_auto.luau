@@ -167,6 +167,7 @@ end
 
 const function call_event(name: string, ...: any): boolean
 	local sent = false
+	const args = table.pack(...)
 	pcall(function()
 		const events = ReplicatedStorage:FindFirstChild("Events")
 		if not events then
@@ -174,7 +175,7 @@ const function call_event(name: string, ...: any): boolean
 		end
 		const handler = require(events)
 		if type(handler) == "table" and type(handler.ClientCall) == "function" then
-			handler.ClientCall(name, ...)
+			handler.ClientCall(name, table.unpack(args, 1, args.n))
 			sent = true
 		end
 	end)
@@ -185,10 +186,10 @@ const function call_event(name: string, ...: any): boolean
 		const events = ReplicatedStorage:FindFirstChild("Events")
 		const event = if events then events:FindFirstChild(name) else nil
 		if event and event:IsA("RemoteEvent") then
-			event:FireServer(...)
+			event:FireServer(table.unpack(args, 1, args.n))
 			sent = true
 		elseif event and event:IsA("RemoteFunction") then
-			event:InvokeServer(...)
+			event:InvokeServer(table.unpack(args, 1, args.n))
 			sent = true
 		end
 	end)

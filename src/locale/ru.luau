@@ -1638,6 +1638,23 @@ const function apply_case(source: string, translated: string): string
 	return translated
 end
 
+const function translate_words(text: string): string
+	local changed = false
+	const result = string.gsub(text, "([%a][%a']*)", function(word)
+		const lower = string.lower(word)
+		const translated = WORDS[lower]
+		if translated then
+			changed = true
+			return apply_case(word, translated)
+		end
+		return word
+	end)
+	if changed then
+		return result
+	end
+	return text
+end
+
 const function translate_value(value: string): string
 	const exact = PHRASES[value]
 	if exact then
