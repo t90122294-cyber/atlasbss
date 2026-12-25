@@ -2786,6 +2786,12 @@ LookerBee="Пчела-наблюдатель",
 RadBee="Клёвая пчела",
 RascalBee="Пчела-озорник",
 StubbornBee="Упрямая пчела",
+	["Face Direction"] = "Смотреть в заданную сторону",
+	["Direction To Face"] = "Направление взгляда",
+North="Север",
+West="Запад",
+South="Юг",
+East="Восток",
 }
 
 const d= {
@@ -4204,189 +4210,206 @@ const m = k.Balloon
 const n = k.Bloom
 const o = k.Flame
 
-const function p()
+const p= {
+	North = Vector3.new(0, 0, -1),
+	West = Vector3.new(-1, 0, 0),
+	South = Vector3.new(0, 0, 1),
+	East = Vector3.new(1, 0, 0),
+}
+
+const function q()
 	while g.Heartbeat:Wait() do
 		if d.Status == "farm" then
-			const q = d.FieldName
-			const r = d.FieldPosition
+			const r = d.FieldName
+			const s = d.FieldPosition
 
-if not q or not r then
+if not r or not s then
 				continue
 			end
 
-const s = d.Root
-			const t = s.Position
-			local u, v
+const t = d.Root
+			const u = t.Position
+			local v, w
 
-const w = e.face_bubbles
-			const x = e.face_gbubbles
+const x = e.face_bubbles
+			const y = e.face_gbubbles
 
-if w or x then
-				for y, z in l do
-					if not w and not z.Gold then
+if x or y then
+				for z, A in l do
+					if not x and not A.Gold then
 						continue
 					end
 
-const A = z.Position
+const B = A.Position
 
-if j(A, z, l, y) ~= q then
+if j(B, A, l, z) ~= r then
 						continue
 					end
 
-const B = A.X - t.X
-					const C = A.Z - t.Z
-					const D = B * B + C * C
+const C = B.X - u.X
+					const D = B.Z - u.Z
+					const E = C * C + D * D
 
-if D > 36 and not (v and D <= v) then
-						u = A
-						v = D
+if E > 36 and not (w and E <= w) then
+						v = B
+						w = E
 					end
 				end
 			end
 
-const y = e.face_balloons
-			const z = e.face_gballoons
+const z = e.face_balloons
+			const A = e.face_gballoons
 
-if (y or z) and i"Tidal Surge"then
-				for A, B in m do
-					if not y and B.Body.BrickColor.Name ~= "Gold" then
+if (z or A) and i"Tidal Surge"then
+				for B, C in m do
+					if not z and C.Body.BrickColor.Name ~= "Gold" then
 						continue
 					end
 
-const C = B.Body.Position
+const D = C.Body.Position
 
-if j(C, B, m, A) ~= q then
+if j(D, C, m, B) ~= r then
 						continue
 					end
 
-const D = C.X - t.X
-					const E = C.Z - t.Z
-					const F = D * D + E * E
+const E = D.X - u.X
+					const F = D.Z - u.Z
+					const G = E * E + F * F
 
-if F > 25 and not (v and F <= v) then
-						u = C
-						v = F
+if G > 25 and not (w and G <= w) then
+						v = D
+						w = G
 					end
 				end
 			end
 
 if e.face_blooms then
-				for A, B in n do
-					const C = B.Position
+				for B, C in n do
+					const D = C.Position
 
-if j(C, B, n, A) ~= q then
+if j(D, C, n, B) ~= r then
 						continue
 					end
 
-const D = C.X - t.X
-					const E = C.Z - t.Z
-					const F = D * D + E * E
+const E = D.X - u.X
+					const F = D.Z - u.Z
+					const G = E * E + F * F
 
-if F > 36 and not (v and F <= v) then
-						u = C
-						v = F
+if G > 36 and not (w and G <= w) then
+						v = D
+						w = G
 					end
 				end
 			end
 
 if e.face_fires then
 				if e.face_refresh then
-					local A = false
-					local B
+					local B = false
+					local C
 
-for C, D in o do
-						if not D.Active or D.Dark or j(C, D, o, C) ~= q then
+for D, E in o do
+						if not E.Active or E.Dark or j(D, E, o, D) ~= r then
 							continue
 						end
 
-const E = D.End - os.clock()
-						const F = C.X - t.X
-						const G = C.Z - t.Z
-						const H = F * F + G * G
+const F = E.End - os.clock()
+						const G = D.X - u.X
+						const H = D.Z - u.Z
+						const I = G * G + H * H
 
-if E > 3 and H < 900 then
-							A = true
+if F > 3 and I < 900 then
+							B = true
 						end
 
-if H > 25 then
+if I > 25 then
 							if
-								E < 3
-								and H < 900								and (not v or not B or H < v)
+								F < 3
+								and I < 900								and (not w or not C or I < w)
 							then
-								B = true
-								u = C
-								v = H
-							elseif not v or not B and H < v then
-								B = nil
-								u = C
-								v = H
+								C = true
+								v = D
+								w = I
+							elseif not w or not C and I < w then
+								C = nil
+								v = D
+								w = I
 							end
 						end
 					end
 
-if u and B then
+if v and C then
 						d.StopDig = nil
 					else
-						d.StopDig = A
+						d.StopDig = B
 					end
 				else
-					for A, B in o do
-						if not B.Active or B.Dark or j(A, B, o, A) ~= q then
+					for B, C in o do
+						if not C.Active or C.Dark or j(B, C, o, B) ~= r then
 							continue
 						end
 
-const C = A.X - t.X
-						const D = A.Z - t.Z
-						const E = C * C + D * D
+const D = B.X - u.X
+						const E = B.Z - u.Z
+						const F = D * D + E * E
 
-if E > 25 and not (v and E <= v) then
-							u = A
-							v = E
+if F > 25 and not (w and F <= w) then
+							v = B
+							w = F
 						end
 					end
 				end
 			end
 
-if not u and e.face_center then
-				const A = r.X - t.X
-				const B = r.Z - t.Z
-				const C = A * A + B * B
+if not v and e.face_center then
+				const B = s.X - u.X
+				const C = s.Z - u.Z
+				const D = B * B + C * C
 
-if C > 36 then
-					u = r
+if D > 36 then
+					v = s
 				end
 			end
 
 if e.face_method == "BodyGyro" then
-				local A = d.Gyro
-				if not A or not A.Parent then
-					A = Instance.new"BodyGyro"					d.Gyro = A
+				local B = d.Gyro
+				if not B or not B.Parent then
+					B = Instance.new"BodyGyro"					d.Gyro = B
 
-A.D = 0
-					A.P = 5000
-					A.Parent = s
+B.D = 0
+					B.P = 5000
+					B.Parent = t
 				end
 
-if u then
-					A.MaxTorque = Vector3.new(0, math.huge, 0)
-					A.CFrame = CFrame.new(t, u)
+if v or e.face_direction then
+					const C = if v
+						then v
+						else u + (p[e.face_direction_dir] or p.North)
+
+d.Humanoid.AutoRotate = false
+					B.MaxTorque = Vector3.new(0, math.huge, 0)
+					B.CFrame = CFrame.new(u, C)
 				else
-					A.MaxTorque = Vector3.new(0, 0, 0)
+					d.Humanoid.AutoRotate = true
+					B.MaxTorque = Vector3.new(0, 0, 0)
 				end
-			elseif u then
-				h(true)
-				const A = workspace.CurrentCamera
+			elseif v or e.face_direction then
+				const B = if v
+					then Vector3.new(v.X - u.X, 0, v.Z - u.Z).Unit
+					else p[e.face_direction_dir] or p.North
 
-A.CFrame = CFrame.lookAt(
-					A.CFrame.Position,
-					Vector3.new(u.X, A.CFrame.Position.Y - 30, u.Z)
-				)
+const C = t.Position
+				const D = C - B * 12 + Vector3.new(0, 8, 0)
+
+h(true)
+				const E = workspace.CurrentCamera
+				E.CFrame = CFrame.lookAt(D, C)
 			end
 		else
-			const q = d.Gyro
+			const r = d.Gyro
 
-if q then
-				q:Destroy()
+if r then
+				d.Humanoid.AutoRotate = true
+				r:Destroy()
 				d.Gyro = nil
 			else
 				d.StopDig = nil
@@ -4396,27 +4419,29 @@ if q then
 	end
 end
 
-return function(q)
-	if q and not f.Get"face"then
-		f.Add("face", p)
+return function(r)
+	if r and not f.Get"face"then
+		f.Add("face", q)
 	elseif
-		not q
+		not r
 		and not e.face_balloons
-		and not e.face_blooms
-		and not e.face_bubbles
-		and not e.face_center
-		and not e.face_fires
 		and not e.face_gballoons
+		and not e.face_bubbles
 		and not e.face_gbubbles
+		and not e.face_blooms
+		and not e.face_center
+		and not e.face_direction
+		and not e.face_fires
 	then
 		f.Cancel"face"
 h(false)
 
 d.StopDig = false
-		const r = d.Gyro
+		const s = d.Gyro
 
-if r then
-			r:Destroy()
+if s then
+			d.Humanoid.AutoRotate = true
+			s:Destroy()
 			d.Gyro = nil
 		end
 	end
@@ -4576,7 +4601,7 @@ for o, p in { "face_balloons", "face_gballoons" } do
 			e(p, n)
 		end
 
-for o, p in { "face_bubbles", "face_gbubbles", "face_center", "face_fires" } do
+for o, p in { "face_bubbles", "face_gbubbles", "face_center", "face_direction", "face_fires" } do
 			e(p, k)
 		end
 
@@ -8850,11 +8875,19 @@ return ab.Tab("Farming", "rbxassetid://10723407389", {
 ab.Folder("Face Settings", {
 			ab.Switch("Face Balloons During Tidal Surge", "face_balloons", false),
 			ab.Switch("Face Golden Balloons During Tidal Surge", "face_gballoons", false),
-			ab.Switch("Face Bubbles", "face_bubbles", false),
+
+ab.Switch("Face Bubbles", "face_bubbles", false),
 			ab.Switch("Face Golden Bubbles", "face_gbubbles", false),
-			ab.Switch("Face Blooms", "face_blooms", false),
+
+ab.Switch("Face Blooms", "face_blooms", false),
 			ab.Switch("Face Center", "face_center", false),
-			ab.Switch("Face Fires", "face_fires", false),
+
+ab.Switch("Face Direction", "face_direction", false),
+			ab.Dropdown("Direction To Face", "face_direction_dir", { "North", "West", "South", "East" }, "North", {
+				ShowIf = { Id = "face_direction" },
+			}),
+
+ab.Switch("Face Fires", "face_fires", false),
 			ab.Switch("Refresh Flames", "face_refresh", false, { Indent = true }),
 			ab.Dropdown("Face Method", "face_method", { "Shift Lock", "BodyGyro" }, "Shift Lock"),
 		}, { Right = true, Enabled_D = true }),

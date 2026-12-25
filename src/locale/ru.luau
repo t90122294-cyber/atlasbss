@@ -1043,6 +1043,12 @@ const PHRASES: { [string]: string } = {
 	["RadBee"] = "Клёвая пчела",
 	["RascalBee"] = "Пчела-озорник",
 	["StubbornBee"] = "Упрямая пчела",
+	["Face Direction"] = "Смотреть в заданную сторону",
+	["Direction To Face"] = "Направление взгляда",
+	["North"] = "Север",
+	["West"] = "Запад",
+	["South"] = "Юг",
+	["East"] = "Восток",
 }
 
 const WORDS: { [string]: string } = {
